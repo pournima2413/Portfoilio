@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pournima Kamble · AI Engineer</title>
+<meta name="description" content="Pournima Kamble, Generative AI Engineer. LLMs, RAG and agentic AI systems on Azure and GCP. Interactive 3D résumé with a digital twin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23000%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22%232997ff%22 text-anchor=%22middle%22%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium, confident; an engineer's keynote, not a brochure.
+   IDEA: a product launch film where the product is the engineer, her digital twin on stage.
+   PICTURE: the animated 3D avatar under a stage light, following the visitor through every chapter.
+   COLOUR and TYPE: near-black stage, porcelain white type, one cool signal blue; Inter Tight titles, Inter body.
+   LAYOUT: fixed 3D stage behind full-height chapters; text panels alternate sides as the avatar moves. */
+:root{color-scheme:dark;--bg:#000;--bg2:#0b0b0e;--panel:rgba(22,22,26,.72);--line:rgba(255,255,255,.09);--ink:#f5f5f7;--mute:#a1a1a6;--dim:#6e6e73;--acc:#2997ff;--acc2:#64d2ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05}
+h3{font-size:21px;line-height:1.25}
+p{margin:0}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;transition:opacity .6s}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 70% 35%,rgba(41,151,255,.10),transparent 70%),radial-gradient(40% 30% at 20% 90%,rgba(100,210,255,.05),transparent 70%)}
+main,nav,footer{position:relative;z-index:2}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;height:56px;display:flex;align-items:center;gap:20px;padding:0 max(4vw,16px);background:rgba(0,0,0,.55);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .me{font:600 16px "Inter Tight",Inter,sans-serif;color:var(--ink);white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--mute);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav .links a:hover,nav .links a.on{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:980px;border:1px solid transparent;font:500 15px Inter,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none!important;transition:background .2s,transform .2s}
+.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:#0077ed}
+.btn.sec{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.25)}.btn.sec:hover{background:rgba(255,255,255,.08)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:96px max(6vw,16px) 64px}
+.hero .copy{max-width:600px}
+.hero .role{color:var(--acc2);font-weight:500;font-size:17px;margin-bottom:14px}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:.98;font-weight:700;letter-spacing:-.035em}
+.hero .lede{font-size:clamp(18px,1.7vw,21px);color:var(--mute);margin:22px 0 30px;max-width:34em}
+.hero .lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.figs{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);max-width:640px}
+.figs div{display:grid}.figs b{font:600 28px "Inter Tight",sans-serif;letter-spacing:-.02em}.figs span{color:var(--dim);font-size:14px}
+.poses{position:fixed;z-index:5;right:max(3vw,14px);bottom:22px;display:flex;gap:6px;padding:6px;border-radius:980px;background:rgba(28,28,32,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);transition:opacity .4s}
+.poses button{min-height:36px;padding:0 14px;border-radius:980px;border:0;background:transparent;color:var(--mute);font:500 13px Inter,sans-serif;cursor:pointer}
+.poses button:hover{color:var(--ink)}.poses button.on{background:rgba(255,255,255,.12);color:var(--ink)}
+.loader{position:fixed;z-index:4;left:50%;bottom:90px;transform:translateX(-50%);color:var(--dim);font-size:13px;transition:opacity .5s}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px}
+.scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* sections */
+.band{padding:clamp(72px,10vw,140px) max(6vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{color:var(--acc2);font-weight:500;font-size:15px;margin-bottom:12px}
+.sub{color:var(--mute);font-size:19px;max-width:40em;margin-top:16px}
+/* scrollytelling */
+.story{position:relative}
+.chap{min-height:100svh;display:flex;align-items:center;padding:80px max(6vw,16px)}
+.chap.r{justify-content:flex-end}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,40px);max-width:520px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:.25;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.chap.in .card{opacity:1;transform:none}
+.yr{font:600 15px Inter,sans-serif;color:var(--acc)}
+.card h3{font-size:clamp(26px,3vw,34px);margin:8px 0 6px;letter-spacing:-.025em}
+.card .at{color:var(--mute);font-size:15px;margin-bottom:18px}
+.card p{color:#d2d2d7}
+.big{display:flex;align-items:baseline;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.big b{font:700 clamp(36px,4vw,48px) "Inter Tight",sans-serif;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#9fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.big span{color:var(--mute);font-size:15px}
+.rail{position:fixed;left:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:14px;opacity:0;transition:opacity .4s;pointer-events:none}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;text-decoration:none}
+.rail a i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
+.rail a.on{color:var(--ink)}.rail a.on i{background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.rail a span{opacity:0;transition:.3s}.rail:hover a span,.rail a.on span{opacity:1}
+/* solid sections */
+.solid{background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.86) 12%,rgba(0,0,0,.92))}
+/* resume */
+.res{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px;margin-top:48px}
+.tabs{display:grid;gap:6px;align-content:start}
+.tabs button{text-align:left;min-height:64px;padding:12px 16px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer;font:500 16px Inter,sans-serif}
+.tabs button small{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-top:2px}
+.tabs button:hover{background:rgba(255,255,255,.04)}
+.tabs button.on{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--ink)}
+.pane{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px)}
+.pane h3{font-size:26px}.pane .at{color:var(--mute);margin:4px 0 20px;font-size:15px}
+.pane ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.pane li{position:relative;padding-left:22px;color:#d2d2d7}
+.pane li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.pane .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:980px;background:rgba(255,255,255,.07);color:#d2d2d7;font-size:13px;white-space:nowrap}
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-top:28px;padding:22px 26px;border-radius:18px;border:1px solid var(--line);background:var(--bg2)}
+.edu b{font:600 18px "Inter Tight",sans-serif}.edu span{color:var(--mute);font-size:15px}
+/* projects slider */
+.slider{margin-top:48px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:28px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);background:linear-gradient(160deg,#101015,#0a0a0d);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.6vw,52px)}
+.slide .tag{font-size:14px;color:var(--acc2);font-weight:500}
+.slide h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
+.slide p{color:#c7c7cc;font-size:16.5px}
+.slide .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.slide .m{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.slide .m div{display:grid}.slide .m b{font:600 26px "Inter Tight",sans-serif;letter-spacing:-.02em}.slide .m span{font-size:13px;color:var(--dim)}
+.slide .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.soon{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;border:1px dashed rgba(255,255,255,.2);color:var(--dim);font-size:14px}
+.pipe{list-style:none;margin:0;padding:18px;border-radius:22px;background:rgba(255,255,255,.025);border:1px solid var(--line);display:grid;gap:12px;align-content:center;position:relative}
+.pipe::before{content:"";position:absolute;left:37px;top:40px;bottom:40px;width:1px;background:linear-gradient(var(--acc),rgba(41,151,255,.1))}
+.pipe li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:14px;background:#141419;border:1px solid rgba(255,255,255,.07);font-size:14.5px;color:#e5e5ea}
+.pipe li i{flex:none;width:12px;height:12px;border-radius:50%;background:#0a0a0d;border:2px solid var(--acc);position:relative;z-index:1}
+.pipe li small{display:block;color:var(--dim);font-size:12.5px}
+.pipe li:first-child,.pipe li:last-child{border-color:rgba(41,151,255,.35);background:rgba(41,151,255,.08)}
+.slide.on .pipe li{animation:lit 3.2s infinite}
+.pipe li:nth-child(2){animation-delay:.4s!important}.pipe li:nth-child(3){animation-delay:.8s!important}.pipe li:nth-child(4){animation-delay:1.2s!important}.pipe li:nth-child(5){animation-delay:1.6s!important}.pipe li:nth-child(6){animation-delay:2s!important}
+@keyframes lit{0%,100%{box-shadow:none}12%{box-shadow:0 0 0 1px rgba(41,151,255,.6),0 0 22px rgba(41,151,255,.25)}30%{box-shadow:none}}
+.sctl{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{background:rgba(255,255,255,.1)}.arrow:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots button{width:28px;height:28px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);transition:.3s}
+.dots button.on::after{width:24px;background:var(--acc)}
+.count{margin-left:auto;color:var(--dim);font-size:14px;white-space:nowrap}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:48px}
+.sk{border-top:1px solid var(--line);padding-top:18px}
+.sk h3{font-size:17px;color:var(--ink);margin-bottom:12px}
+.sk .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sk .chip.hot{background:rgba(41,151,255,.16);color:#cfe6ff}
+/* twin */
+.twin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.twin-side{display:grid;gap:22px}.twin-side .sub{margin-top:10px;font-size:17px}
+.chat{background:rgba(18,18,22,.9);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;height:min(500px,60svh);overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.chat header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#30d158;box-shadow:0 0 10px #30d158}
+.chat header b{font-weight:600}.chat header span{color:var(--dim);font-size:13px;margin-left:auto}
+.log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:86%;padding:12px 16px;border-radius:20px;font-size:15.5px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:#1d1d22;border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--acc);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.src span{font-size:12px;color:var(--acc2);background:rgba(100,210,255,.09);padding:3px 9px;border-radius:980px}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{opacity:.25}50%{opacity:1}}
+.sugg{display:flex;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+.sugg button{flex:none;min-height:34px;padding:0 14px;border-radius:980px;border:1px solid var(--line);background:transparent;color:#d2d2d7;font:13px Inter,sans-serif;cursor:pointer}
+.sugg button:hover{border-color:var(--acc);color:#fff}
+.chat form{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.chat input{flex:1;min-height:44px;padding:0 16px;border-radius:980px;border:1px solid var(--line);background:#0d0d10;color:var(--ink);font:16px Inter,sans-serif}
+.chat input:focus{outline:none;border-color:var(--acc)}
+.note{color:var(--dim);font-size:13px;margin-top:18px;max-width:34em}
+/* contact */
+.contact{text-align:center;min-height:88svh;display:grid;place-items:center}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.contact .cta{justify-content:center;margin-top:22px}
+.connect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px auto 0;max-width:900px}
+.connect a{display:grid;justify-items:center;gap:6px;padding:26px 16px;border-radius:22px;background:rgba(20,20,25,.8);border:1px solid var(--line);color:var(--ink);text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .3s,transform .3s}
+.connect a:hover{border-color:rgba(41,151,255,.55);transform:translateY(-3px)}
+.connect svg{width:28px;height:28px;color:var(--acc2)}.connect b{font-weight:600}.connect span{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.contact .lines{margin-top:28px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:15px}
+footer{padding:28px max(6vw,16px);color:var(--dim);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;background:#000}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:20;background:#1d1d22;border:1px solid var(--line);padding:10px 18px;border-radius:980px;font-size:14px;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .res{grid-template-columns:minmax(0,1fr)}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs button{min-height:56px;padding:10px 12px;font-size:14px}
+  .slide{grid-template-columns:minmax(0,1fr)}
+  .twin{grid-template-columns:minmax(0,1fr);gap:28px}.twin-stage{display:none}
+  .chap,.chap.r{justify-content:center;align-items:flex-end;padding-bottom:12svh}
+  .rail{display:none}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  nav .links a:not(.keep){display:none}
+  .hero{align-items:end;padding-top:52svh;padding-bottom:64px}
+  .hero .copy{background:linear-gradient(0deg,#000 75%,rgba(0,0,0,0));margin:0 -16px;padding:40px 16px 0}
+  .hero h1{font-size:52px}
+  .scrollhint{display:none}
+  .poses{display:none}
+  .big{flex-wrap:wrap}.big b{font-size:34px}
+  .figs{gap:18px 28px}.figs b{font-size:23px}
+  .tabs{grid-template-columns:minmax(0,1fr)}
+  .connect{grid-template-columns:minmax(0,1fr)}
+  .msg{max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<!-- Visitor analytics (GoatCounter, free, no cookies).
+     Replace pournima with the code you picked at goatcounter.com, e.g. pournima -> https://pournima.goatcounter.com/count
+     Links with ?ref=linkedin (or ?ref=google, ?ref=amazon ...) show up under "Referrers" in your GoatCounter dashboard. -->
+<script data-goatcounter="https://pournima.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<canvas id="stage" aria-label="Animated 3D avatar of Pournima" role="img"></canvas>
+<div class="glow"></div>
+
+<nav aria-label="Sections">
+  <a class="me" href="#top">Pournima Kamble</a>
+  <div class="links">
+    <a href="#story">Story</a>
+    <a href="#resume">Résumé</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#twin" class="keep">Ask my twin</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn pri sm" href="Pournima_Kamble_Resume.pdf" data-dl data-goatcounter-click="resume-download">Résumé</a>
+</nav>
+
+<div class="loader" id="loader">Loading avatar…</div>
+<div class="poses" id="poses" role="group" aria-label="Avatar actions">
+  <button data-p="wave">Wave</button>
+  <button data-p="idle" class="on">Idle</button>
+  <button data-p="spin">Turn</button>
+  <button data-p="look">Look at me</button>
+</div>
+<div class="rail" id="rail" aria-label="Career chapters"></div>
+
+<main id="top">
+<section class="hero" data-ax=".4" data-ry="-.28" data-zoom="1.55" data-ly=".32" data-dim="1" data-act="wave">
+  <div class="copy">
+    <p class="role">Generative AI Engineer · LLMs, RAG & Agentic AI</p>
+    <h1>Pournima<br>Kamble</h1>
+    <p class="lede">I build production AI that people rely on: <b>RAG assistants, multi-agent workflows and evaluated, guarded LLM services</b> on Azure, Google Cloud and AWS. 3+ years across banking, telecom and IT services.</p>
+    <div class="cta">
+      <a class="btn pri" href="#twin">Ask my digital twin</a>
+      <a class="btn sec" href="Pournima_Kamble_Resume.pdf" data-dl data-goatcounter-click="resume-download">Download résumé</a>
+    </div>
+    <div class="figs">
+      <div><b>30 → 5 min</b><span>policy research time</span></div>
+      <div><b>92%</b><span>answer faithfulness (RAGAS)</span></div>
+      <div><b>3×</b><span>LLM serving throughput</span></div>
+    </div>
+  </div>
+  <a class="scrollhint" href="#story" aria-label="Scroll to story"></a>
+</section>
+
+<section class="story" id="story" aria-label="Career story">
+  <div class="chap" data-ax=".45" data-ry="-.5" data-zoom="1" data-dim="1" data-name="2022">
+    <article class="card">
+      <span class="yr">2022 · Chapter one</span>
+      <h3>Learning to predict</h3>
+      <p class="at">Machine Learning Engineer, HCLTech · Pune</p>
+      <p>I started with classical ML on real business problems: who is about to churn, and how many IT tickets are coming next week. Then I learned to ship it, with real-time endpoints on Azure ML and automated retraining.</p>
+      <div class="big"><b>87%</b><span>precision flagging high-risk accounts</span></div>
+    </article>
+  </div>
+  <div class="chap r" data-ax="-.45" data-ry=".5" data-zoom="1" data-dim="1" data-name="2023">
+    <article class="card">
+      <span class="yr">2023 · Chapter two</span>
+      <h3>Teaching models language</h3>
+      <p class="at">AI/ML Engineer, Tech Mahindra · Pune</p>
+      <p>Telecom complaints, tickets and call transcripts. I fine-tuned Transformers to route complaints, summarized 10K+ calls a day with Gemini on Vertex AI, and built the pipelines that took releases from weeks to days.</p>
+      <div class="big"><b>0.78 → 0.91</b><span>F1 on complaint routing</span></div>
+    </article>
+  </div>
+  <div class="chap" data-ax=".45" data-ry="-.35" data-zoom="1.25" data-dim="1" data-name="2024">
+    <article class="card">
+      <span class="yr">2024 · Chapter three</span>
+      <h3>Going deeper</h3>
+      <p class="at">MS in Computer Science, Cleveland State University · Cleveland, OH</p>
+      <p>I moved to the US to study computer science while going deep on LLMs, retrieval and agents: fine-tuning with QLoRA, serving with vLLM, and building agentic systems with LangGraph and MCP.</p>
+      <div class="big"><b>Aug 2026</b><span>graduation</span></div>
+    </article>
+  </div>
+  <div class="chap r" data-ax="-.45" data-ry=".45" data-zoom="1" data-dim="1" data-name="2025">
+    <article class="card">
+      <span class="yr">2025 · Chapter four</span>
+      <h3>Shipping AI where it matters</h3>
+      <p class="at">Generative AI Engineer, Citigroup · New York (Remote)</p>
+      <p>At Citi, GenAI had to be fast, safe and auditable. I built a RAG assistant over 50K+ policy documents, a multi-agent LangGraph workflow for KYC/AML case prep, and an evaluation and safety layer that gates every change.</p>
+      <div class="big"><b>−40%</b><span>case preparation effort for compliance analysts</span></div>
+    </article>
+  </div>
+  <div class="chap" data-ax=".42" data-ry="-.2" data-zoom="1" data-dim="1" data-name="Now" data-act="wave">
+    <article class="card">
+      <span class="yr">2026 · Now</span>
+      <h3>Building what's next</h3>
+      <p class="at">Looking for AI Engineer roles</p>
+      <p>Agents that plan, retrieve and cite; models that are evaluated before they ship; and services that stay under two seconds. I'm ready to bring that to an AI engineering team.</p>
+      <div class="big"><b>3+ years</b><span>production ML and Generative AI</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="band solid" id="resume" data-ax=".6" data-ry="-.6" data-zoom=".9" data-dim=".18">
+  <div class="wrap">
+    <p class="kick">Interactive résumé</p>
+    <h2>Experience, in detail.</h2>
+    <p class="sub">Generative AI Engineer with 3+ years building and deploying production ML and GenAI systems at Citigroup, Tech Mahindra and HCLTech, using Python, PyTorch, Transformers, LangChain and LangGraph.</p>
+    <div class="res">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="pane" role="tabpanel" id="pane" aria-live="polite"></div>
+    </div>
+    <div class="edu">
+      <div><b>Master of Science in Computer Science</b><br><span>Cleveland State University · Cleveland, OH</span></div>
+      <span>Aug 2024 – Aug 2026</span>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn sec" href="Pournima_Kamble_Resume.pdf" data-dl data-goatcounter-click="resume-download">Download the PDF résumé</a></div>
+  </div>
+</section>
+
+<section class="band solid" id="projects" data-ax=".6" data-ry="-.6" data-zoom=".9" data-dim=".14">
+  <div class="wrap">
+    <p class="kick">Technical projects</p>
+    <h2>RAG, LLMs and agents, built to be measured.</h2>
+    <p class="sub">Agentic RAG, guarded LLM services, governed multi-agent systems and fine-tuned models, each built with evaluation, safety and deployment in mind.</p>
+    <div class="slider" aria-roledescription="carousel" aria-label="Projects">
+      <div class="sctl"><button class="arrow" id="prev" aria-label="Previous project">&#8592;</button><button class="arrow" id="next" aria-label="Next project">&#8594;</button><div class="dots" id="dots"></div><span class="count" id="count"></span></div>
+      <div class="track" id="track" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band solid" id="skills" data-ax=".6" data-ry="-.6" data-zoom=".9" data-dim=".14">
+  <div class="wrap">
+    <p class="kick">Skills</p>
+    <h2>The stack I work in every day.</h2>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="band" id="twin" data-ax="-.56" data-ry=".4" data-zoom="1.1" data-dim="1" data-act="wave">
+  <div class="wrap twin">
+    <div class="twin-stage" aria-hidden="true"></div>
+    <div class="twin-side">
+    <div>
+      <p class="kick">AI-powered portfolio</p>
+      <h2>Meet my digital twin.</h2>
+      <p class="sub">Ask about my experience, projects or skills. The twin retrieves the most relevant parts of my résumé, answers in my words and cites its sources: a small RAG system running in your browser.</p>
+    </div>
+    <div class="chat" aria-label="Chat with Pournima's digital twin">
+      <header><i class="dot"></i><b>Pournima's twin</b><span>Grounded in résumé</span></header>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="sugg" id="sugg"></div>
+      <form id="ask"><input id="q" autocomplete="off" placeholder="Ask about RAG, agents, Citi, skills…" aria-label="Your question"><button class="btn pri sm" type="submit">Ask</button></form>
+    </div>
+    <p class="note" style="margin-top:0">This preview answers only from my résumé and runs entirely on this page. Questions are counted anonymously so I can improve the answers. A conversational, voice-enabled version on an LLM is in progress.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" data-ax="0" data-ry="0" data-zoom=".8" data-dim=".22" data-act="wave">
+  <div>
+    <p class="kick">Contact</p>
+    <h2>Let's build something intelligent.</h2>
+    <p class="sub" style="margin:16px auto 0">Hiring for an AI engineering role? I'd love to talk.</p>
+    <div class="connect">
+      <a href="mailto:pournima.k@jobsmymail.com" data-goatcounter-click="contact-email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm1.8.3 7.2 5.4 7.2-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Email</b><span>pournima.k@jobsmymail.com</span></a>
+      <a href="https://www.linkedin.com/in/pournima-kamble/" target="_blank" rel="noopener" data-goatcounter-click="contact-linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg><b>LinkedIn</b><span>linkedin.com/in/pournima-kamble</span></a>
+      <a href="https://github.com/pournima2413" target="_blank" rel="noopener" data-goatcounter-click="contact-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><b>GitHub</b><span>github.com/pournima2413</span></a>
+    </div>
+    <div class="cta"><button class="btn sec sm" id="copy">Copy email</button><a class="btn sec sm" href="Pournima_Kamble_Resume.pdf" data-dl data-goatcounter-click="resume-download">Download résumé</a></div>
+    <p class="lines">Cleveland, OH · Open to AI Engineer roles</p>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Pournima Kamble · <a href="https://github.com/pournima2413" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/pournima-kamble/" target="_blank" rel="noopener">LinkedIn</a></span><span>Built with Three.js. Avatar animated in real time.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
+window.__toast=toast;
+
+/* ---------- résumé data ---------- */
+const JOBS=[
+ {id:'citi',co:'Citigroup',role:'Generative AI Engineer',where:'New York, NY (Remote)',when:'Jun 2025 – Mar 2026',
+  b:['Built a RAG assistant over 50K+ policy and regulatory documents that cut analyst research time from 30 minutes to under 5, using Azure OpenAI (GPT-4o), Azure AI Search and LangChain.',
+     'Designed a multi-agent LangGraph workflow with tool calling that summarizes KYC/AML case files and drafts review notes, reducing case preparation effort by 40% for compliance analysts.',
+     'Built an LLM evaluation and safety layer with RAGAS, DeepEval and Azure AI Content Safety, adding PII masking, hallucination checks and regression tests that gate every prompt or model change.',
+     'Shipped LLM services as FastAPI microservices on AKS with Docker, GitHub Actions CI/CD and Azure Monitor, keeping p95 response latency under 2 seconds.'],
+  s:['Azure OpenAI','GPT-4o','Azure AI Search','LangChain','LangGraph','RAGAS','DeepEval','FastAPI','AKS','Docker']},
+ {id:'tm',co:'Tech Mahindra',role:'AI/ML Engineer',where:'Pune, India',when:'Jun 2023 – Jul 2024',
+  b:['Fine-tuned a BERT-based PyTorch classifier with Hugging Face to route telecom customer complaints into 25+ categories, raising F1 from 0.78 to 0.91 over the keyword-based system.',
+     'Built call transcript summarization with Vertex AI (Gemini) and BigQuery, giving leads daily summaries of 10K+ calls.',
+     'Automated training and deployment with Vertex AI Pipelines, MLflow and Cloud Run, cutting model release time from 2 weeks to 3 days.',
+     'Built an NER model with spaCy and Transformers to extract account, plan and device details from tickets automatically.'],
+  s:['PyTorch','Hugging Face','BERT','Vertex AI','Gemini','BigQuery','MLflow','Cloud Run','spaCy']},
+ {id:'hcl',co:'HCLTech',role:'Machine Learning Engineer',where:'Pune, India',when:'Mar 2022 – May 2023',
+  b:['Built a churn model with XGBoost and Scikit-learn that flagged high-risk accounts at 87% precision for retention.',
+     'Built an LSTM forecasting model in PyTorch for IT ticket volume, cutting forecast error by 18% for staff planning.',
+     'Deployed real-time model endpoints on Azure Machine Learning with Docker and automated retraining pipelines.',
+     'Built reusable feature engineering and data validation modules in Python, SQL and PySpark on Azure Databricks.'],
+  s:['XGBoost','Scikit-learn','PyTorch','LSTM','Azure ML','Docker','PySpark','Databricks']}
+];
+const GH='https://github.com/pournima2413';
+const PROJ=[
+ {t:'NovaRetail IT Support Agentic RAG Copilot',tag:'Agentic RAG · LangGraph',gh:GH+'/NoveRetail_AgenticAI_Copilot',
+  d:'An IT helpdesk copilot for a 3,000-employee retailer. It searches the company knowledge base first, grades whether the evidence really answers the question, falls back to web search only when it must, rewrites weak queries and retries, then answers from evidence and shows every step it took. Admins can upload new policies and the assistant learns them right away.',
+  f:[['Employee question','Chat UI'],['Retrieve internal KB','Pinecone + HF embeddings'],['Grade evidence','LLM relevance check'],['Web fallback','Tavily, only if needed'],['Rewrite and retry','Query rewriting'],['Grounded answer','with full decision trace']],
+  m:[['KB-first','private docs before the web'],['Full trace','of every agent decision']],
+  s:['LangGraph','FastAPI','Pinecone','Groq','Tavily','Hugging Face','SQLite','Docker']},
+ {t:'MedRAG: Clinical Guideline Q&A',tag:'Guarded RAG · Healthcare',gh:GH+'/MedRAG',
+  d:'A clinical guideline assistant built on a domain-agnostic, plugin-based RAG toolkit. Guideline PDFs and PubMed abstracts are parsed and indexed in Qdrant, answers come with evidence and sources, and two guardrail layers screen prompts for injection and answers against a safety policy. DeepEval scores faithfulness and relevancy on a golden dataset.',
+  f:[['Clinical question','Streamlit, FastAPI or CLI'],['Input guardrail','Llama Prompt Guard 2'],['Retrieve evidence','Qdrant + FastEmbed bge-small'],['Generate answer','GPT-4o-mini'],['Output guardrail','gpt-oss-safeguard policy'],['Answer + sources','evidence and confidence']],
+  m:[['2 layers','input and output guardrails'],['3 interfaces','CLI, API and UI on one service']],
+  s:['LlamaIndex','Qdrant','FastEmbed','OpenAI','LlamaParse','PubMed','Groq','DeepEval','FastAPI','Streamlit','Docker']},
+ {t:'Custodian: Governed Multi-Agent Finance Ops',tag:'Agentic AI · AI governance',gh:GH+'/Custodian',
+  d:'A team of AI agents reads invoices, scores fraud and risk, routes approvals and pays vendors that are safe to pay, while six governance layers (identity, data, model, policy, agent runtime and operations) watch every action and can prove afterwards exactly what happened and why.',
+  f:[['Invoice in','PDF or scan in a sandboxed OCR'],['Extraction agent','PII detected by Presidio'],['Risk scoring agent','fraud and anomaly checks'],['Policy decision','Cedar approval rules'],['Payment agent','scoped identity via SPIRE'],['Audit ledger','traces, metrics, kill switch']],
+  m:[['6 layers','of governance around the agents'],['4 agents','each with its own identity and budget']],
+  s:['Multi-agent','LiteLLM','OpenAI','Groq','Keycloak','SPIRE','Infisical','OpenMetadata','Presidio','MLflow','Langfuse','DeepEval','Cedar','Prometheus','Grafana','Docker']},
+ {t:'Atlas Enterprise AI',tag:'Enterprise RAG · AWS',gh:GH+'/Atlas-Enterprise-AI',
+  d:'An enterprise knowledge assistant on AWS. Documents upload straight to private S3, are embedded with Titan and indexed in Pinecone, and a LangGraph workflow answers with sources, conversation memory, guardrails and human-in-the-loop approvals. GitHub Actions builds each commit into an ECR image and deploys it to EC2.',
+  f:[['Upload documents','presigned URLs to S3'],['Embed and index','Bedrock Titan V2 + Pinecone'],['LangGraph RAG','memory in PostgreSQL'],['Guardrails + HITL','review queue for sensitive asks'],['Answer + sources','Bedrock Nova Lite'],['CI/CD','GitHub Actions to ECR to EC2']],
+  m:[['End to end','from upload to deployed container'],['HITL','approvals, feedback and audit']],
+  s:['AWS Bedrock','LangGraph','FastAPI','Pinecone','S3','PostgreSQL','Docker','ECR','EC2','GitHub Actions']},
+ {t:'Agentic Enterprise Knowledge Assistant',tag:'Agentic AI · MCP',gh:null,
+  d:'A multi-agent LangGraph assistant with MCP tool access that plans queries, retrieves from SEC 10-K filings with hybrid search and reranking, and cites its sources. Semantic caching, guardrails and LangSmith tracing keep it cheap and observable.',
+  f:[['Analyst query','natural language'],['Planner agent','LangGraph'],['MCP tools','hybrid search over 10-Ks'],['Reranker','top passages'],['Cited answer','with sources']],
+  m:[['92%','faithfulness, 500-question RAGAS set'],['−35%','average token cost']],
+  s:['LangGraph','MCP','Azure OpenAI','Azure AI Search','FastAPI']},
+ {t:'Domain LLM Fine-Tuning & Serving',tag:'LLM engineering · GCP',gh:null,
+  d:'Fine-tuned Llama 3.1 8B with QLoRA on financial Q&A data and served it through vLLM on GKE with GPU autoscaling, at a fraction of paid API cost. Training, evaluation and deployment run on Vertex AI Pipelines and GitHub Actions.',
+  f:[['Financial Q&A data','curated pairs'],['QLoRA fine-tune','Llama 3.1 8B'],['Evaluation gate','before release'],['vLLM on GKE','GPU autoscaling'],['Serving API','low cost per token']],
+  m:[['3×','throughput vs. standard HF serving'],['8B','parameter Llama 3.1']],
+  s:['Llama 3.1','PyTorch','QLoRA','PEFT','vLLM','GKE','Vertex AI']},
+ {t:'Compliance RAG Assistant at Citi',tag:'Production RAG · Banking',gh:null,
+  d:'Retrieval-augmented assistant over 50K+ policy and regulatory documents for analysts, built on Azure OpenAI GPT-4o and Azure AI Search, with PII masking, hallucination checks and regression tests gating every change.',
+  f:[['Analyst question','policy or regulation'],['PII masking','before the model'],['Azure AI Search','50K+ documents'],['GPT-4o + guardrails','content safety'],['Answer + sources','for review']],
+  m:[['30 → 5','minutes per policy lookup'],['< 2 s','p95 latency']],
+  s:['Azure OpenAI','LangChain','RAGAS','DeepEval','FastAPI','AKS']},
+ {t:'KYC/AML Multi-Agent Workflow at Citi',tag:'Agentic workflow · Compliance',gh:null,
+  d:'A LangGraph workflow where specialized agents use tool calling to read KYC/AML case files, summarize them and draft review notes for compliance analysts to check and finalize.',
+  f:[['Case file','KYC/AML documents'],['Extractor agent','tool calling'],['Summarizer agent','key facts and risks'],['Draft review note','for the analyst'],['Analyst sign-off','human in the loop']],
+  m:[['−40%','case preparation effort']],
+  s:['LangGraph','Tool calling','Azure OpenAI','FastAPI']}
+];
+const SK=[
+ ['Generative AI & LLMs',['LLMs','RAG','LangChain','LangGraph','LlamaIndex','Agentic AI','MCP','Prompt Engineering','Function Calling','LoRA/QLoRA','PEFT','RAGAS','DeepEval','Guardrails','Tavily','LiteLLM','Langfuse'],['RAG','LangGraph','Agentic AI','MCP']],
+ ['LLM platforms & vector DBs',['Azure OpenAI (GPT-4o)','Vertex AI (Gemini)','AWS Bedrock','OpenAI API','Groq','Llama','Mistral','Azure AI Search','Vertex AI Vector Search','FAISS','Pinecone','Qdrant','pgvector'],['Azure OpenAI (GPT-4o)','Vertex AI (Gemini)']],
+ ['ML & deep learning',['PyTorch','TensorFlow','Scikit-learn','XGBoost','Hugging Face Transformers','spaCy','NLP','CNN/LSTM'],['PyTorch','Hugging Face Transformers']],
+ ['MLOps & serving',['MLflow','Vertex AI Pipelines','Azure ML Pipelines','vLLM','ONNX Runtime','FastAPI','Streamlit','Docker','Kubernetes'],['vLLM','FastAPI']],
+ ['Cloud & DevOps',['Azure ML','Azure AI Foundry','AKS','Azure Functions','Data Factory','Databricks','Vertex AI','GKE','BigQuery','Cloud Run','Dataflow','AWS S3','ECR','EC2','Terraform','GitHub Actions'],['AKS','GKE']],
+ ['Languages, data & governance',['Python','SQL','PySpark','Bash','Pandas','NumPy','Azure Monitor','Prometheus','Grafana','PII Masking (Presidio)','Keycloak','Responsible AI','SHAP'],['Python']]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* tabs */
+const tabs=$('#tabs'),pane=$('#pane');
+tabs.innerHTML=JOBS.map((j,i)=>`<button role="tab" id="t-${j.id}" aria-selected="${i==0}" class="${i==0?'on':''}" data-i="${i}">${esc(j.co)}<small>${esc(j.when)}</small></button>`).join('');
+const showJob=i=>{const j=JOBS[i];
+  pane.innerHTML=`<h3>${esc(j.role)}</h3><p class="at">${esc(j.co)} · ${esc(j.where)} · ${esc(j.when)}</p><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="stack">${j.s.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+  tabs.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k==i);b.setAttribute('aria-selected',k==i)})};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJob(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Up|Down|Left|Right)/.test(e.key))return;e.preventDefault();const bs=[...tabs.children];let i=bs.indexOf(document.activeElement);i=(i+(/Down|Right/.test(e.key)?1:-1)+bs.length)%bs.length;bs[i].focus();showJob(i)});
+showJob(0);
+
+/* projects slider */
+const track=$('#track'),dotsEl=$('#dots');
+track.innerHTML=PROJ.map((p,k)=>`<article class="slide" role="group" aria-roledescription="slide" aria-label="${k+1} of ${PROJ.length}: ${esc(p.t)}">
+  <div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+  <div class="chips">${p.s.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+  <div class="m">${p.m.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
+  <div class="links">${p.gh?`<a class="btn pri sm" href="${p.gh}" target="_blank" rel="noopener" data-goatcounter-click="github-${p.gh.split('/').pop()}">View code on GitHub</a>`:(p.tag.includes('Citi')||/at Citi/.test(p.t)?'<span class="soon">Built at Citigroup, code is confidential</span>':'<span class="soon">GitHub repo coming soon</span>')}</div></div>
+  <ol class="pipe" aria-label="How it works">${p.f.map(([a,b])=>`<li><i></i><div>${esc(a)}<small>${esc(b)}</small></div></li>`).join('')}</ol>
+</article>`).join('');
+dotsEl.innerHTML=PROJ.map((p,k)=>`<button aria-label="Go to ${esc(p.t)}" data-k="${k}"></button>`).join('');
+const slides=[...track.children];let cur=-1;
+const goto=k=>{k=Math.max(0,Math.min(PROJ.length-1,k));track.scrollTo({left:slides[k].offsetLeft-track.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mark=()=>{const k=Math.round(track.scrollLeft/(slides[0].offsetWidth+20));if(k===cur)return;cur=k;
+  slides.forEach((s,i)=>s.classList.toggle('on',i===k));[...dotsEl.children].forEach((d,i)=>{d.classList.toggle('on',i===k);d.setAttribute('aria-current',i===k)});
+  $('#count').textContent=`${k+1} / ${PROJ.length}`;$('#prev').disabled=k===0;$('#next').disabled=k===PROJ.length-1};
+track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+$('#prev').addEventListener('click',()=>goto(cur-1));$('#next').addEventListener('click',()=>goto(cur+1));
+dotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goto(+b.dataset.k)});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goto(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();goto(cur-1)}});
+addEventListener('resize',()=>{const k=cur;cur=-1;track.scrollLeft=slides[Math.max(k,0)].offsetLeft-track.offsetLeft;mark()});
+mark();
+
+/* skills */
+$('#sk').innerHTML=SK.map(([h,xs,hot])=>`<div class="sk"><h3>${esc(h)}</h3><div class="chips">${xs.map(x=>`<span class="chip${hot.includes(x)?' hot':''}">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* story: in-view + rail */
+const chaps=[...document.querySelectorAll('.chap')],rail=$('#rail');
+chaps.forEach((c,i)=>c.id='ch'+i);
+rail.innerHTML=chaps.map((c,i)=>`<a href="#ch${i}"><i></i><span>${esc(c.dataset.name)}</span></a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.35});
+chaps.forEach(c=>io.observe(c));
+
+/* active nav */
+const navLinks=[...document.querySelectorAll('nav .links a')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main>section[id]').forEach(s=>secIO.observe(s));
+
+/* ---------- digital twin: tiny in-browser RAG ---------- */
+const KB=[
+ {s:'Summary',k:'about yourself who are you introduce background summary overview tell me',a:"I'm Pournima Kamble, a Generative AI Engineer with 3+ years building and deploying production ML and GenAI systems across banking, telecom and IT services, at Citigroup, Tech Mahindra and HCLTech. I work mostly in Python, PyTorch, Transformers, LangChain and LangGraph, on Azure and Google Cloud."},
+ {s:'Citigroup · RAG assistant',k:'citi citigroup rag retrieval augmented compliance policy regulatory documents azure openai gpt-4o ai search langchain research time biggest impact achievement proud',a:"At Citigroup I built a RAG assistant over 50K+ policy and regulatory documents. It cut analyst research time from 30 minutes to under 5, using Azure OpenAI (GPT-4o), Azure AI Search and LangChain."},
+ {s:'Citigroup · Multi-agent workflow',k:'agent agents agentic multi-agent langgraph tool calling kyc aml case files review notes compliance workflow orchestration',a:"I designed a multi-agent LangGraph workflow with tool calling that summarizes KYC/AML case files and drafts review notes. It reduced case preparation effort by 40% for compliance analysts."},
+ {s:'Citigroup · Evaluation & safety',k:'evaluation eval evals testing safety guardrails hallucination pii masking ragas deepeval content safety responsible regression quality',a:"I built an LLM evaluation and safety layer with RAGAS, DeepEval and Azure AI Content Safety: PII masking, hallucination checks and regression tests that gate every prompt or model change. I don't ship an LLM change without an eval behind it."},
+ {s:'Citigroup · Deployment',k:'deploy deployment production mlops serving fastapi aks kubernetes docker ci cd github actions monitoring latency scale microservices',a:"I ship LLM services as FastAPI microservices on AKS with Docker, GitHub Actions CI/CD and Azure Monitor. At Citi we kept p95 response latency under 2 seconds."},
+ {s:'Tech Mahindra · NLP',k:'tech mahindra telecom bert classifier fine-tune fine-tuned hugging face complaints f1 nlp classification ner spacy tickets',a:"At Tech Mahindra I fine-tuned a BERT-based PyTorch classifier with Hugging Face to route telecom complaints into 25+ categories, raising F1 from 0.78 to 0.91 over the keyword system. I also built an NER model with spaCy and Transformers to pull account, plan and device details from tickets."},
+ {s:'Tech Mahindra · GCP & MLOps',k:'gcp google cloud vertex ai gemini bigquery summarization transcripts calls pipelines mlflow cloud run release',a:"I built call transcript summarization with Vertex AI (Gemini) and BigQuery, giving leads daily summaries of 10K+ calls, and automated training and deployment with Vertex AI Pipelines, MLflow and Cloud Run, cutting release time from 2 weeks to 3 days."},
+ {s:'HCLTech · Classical ML',k:'hcltech hcl churn xgboost scikit forecasting lstm time series databricks pyspark azure ml feature engineering first job',a:"At HCLTech I built an XGBoost churn model that flagged high-risk accounts at 87% precision, and an LSTM forecasting model in PyTorch that cut IT ticket forecast error by 18%. I deployed real-time endpoints on Azure ML and built feature engineering modules in Python, SQL and PySpark on Databricks."},
+ {s:'Project · Agentic knowledge assistant',k:'project projects mcp model context protocol sec 10-k filings hybrid search reranking citations langsmith semantic caching token cost faithfulness',a:"My Agentic Enterprise Knowledge Assistant is a multi-agent LangGraph system with MCP tool access. It plans queries, retrieves from SEC 10-K filings with hybrid search and reranking, and cites sources. It reached 92% answer faithfulness on a 500-question RAGAS set, and semantic caching plus guardrails cut average token cost by 35%."},
+ {s:'Project · Llama fine-tuning',k:'project projects llama 3.1 8b qlora lora peft fine-tuning fine tune vllm gke gpu autoscaling throughput financial open source model cost',a:"I fine-tuned Llama 3.1 8B with QLoRA on financial Q&A data and served it through vLLM on GKE with GPU autoscaling. It reached 3x the throughput of standard Hugging Face serving at a fraction of paid API cost, with training, evaluation and deployment automated in Vertex AI Pipelines and GitHub Actions."},
+ {s:'Project · NovaRetail Copilot',k:'novaretail nova retail it support helpdesk copilot agentic rag grade grading web search tavily rewrite query pinecone groq trace github',a:"NovaRetail is my IT Support Agentic RAG Copilot, built with LangGraph, FastAPI, Pinecone, Groq and Tavily. It searches the company knowledge base first, grades whether the evidence answers the question, uses web search only when it has to, rewrites weak questions and retries, then answers from evidence and shows every step it took. The code is on my GitHub: github.com/pournima2413/NoveRetail_AgenticAI_Copilot."},
+ {s:'Project · MedRAG',k:'medrag medical clinical healthcare guideline pubmed qdrant fastembed llamaparse prompt guard injection safeguard guardrails deepeval streamlit plugin toolkit',a:"MedRAG is a clinical guideline Q&A assistant on a plugin-based RAG toolkit. It indexes guideline PDFs (LlamaParse) and PubMed abstracts in Qdrant with FastEmbed, answers with GPT-4o-mini plus evidence and sources, and wraps the API in two guardrails: Llama Prompt Guard for prompt injection on input and a gpt-oss-safeguard policy check on output. DeepEval scores it on a golden dataset."},
+ {s:'Project · Custodian',k:'custodian finance invoice invoices payment payments fraud risk governance governed agents identity spire keycloak cedar policy litellm langfuse presidio openmetadata audit kill switch',a:"Custodian is a governed multi-agent finance operations platform. Agents extract invoices, score fraud and risk, route approvals and pay vendors that are safe to pay. Around them sit six governance layers: identity (Keycloak, SPIRE, Infisical), data (OpenMetadata, Presidio), model (LiteLLM, MLflow, a DeepEval prompt gate), policy (Cedar), agent runtime, and operations (Langfuse, Prometheus, Grafana, an audit log and a kill switch)."},
+ {s:'Project · Atlas Enterprise AI',k:'atlas aws bedrock nova titan s3 ec2 ecr pinecone postgresql memory hitl human loop approvals ci cd github actions deployment enterprise',a:"Atlas Enterprise AI is an enterprise knowledge assistant on AWS: documents upload to S3, are embedded with Bedrock Titan and indexed in Pinecone, and a LangGraph workflow answers with Bedrock Nova Lite, conversation memory in PostgreSQL, guardrails and human-in-the-loop approvals. GitHub Actions builds each commit into an ECR image and deploys it to EC2."},
+ {s:'Skills',k:'skills stack tools technologies languages python frameworks vector database pinecone faiss pgvector cloud azure tensorflow know',a:"My core stack: Python, SQL and PySpark; PyTorch, Hugging Face and Scikit-learn; LangChain, LangGraph, LlamaIndex and MCP for LLM apps; Azure OpenAI, Vertex AI, Llama and Mistral; FAISS, Pinecone, pgvector and Azure AI Search for retrieval; and MLflow, vLLM, FastAPI, Docker and Kubernetes on Azure and GCP."},
+ {s:'Education',k:'education degree masters ms university school study cleveland state graduate graduation student',a:"I'm completing a Master of Science in Computer Science at Cleveland State University in Cleveland, OH (Aug 2024 – Aug 2026)."},
+ {s:'Contact',k:'contact github code repo repositories email reach hire hiring available availability location where based linkedin interview open roles job',a:"I'm based in Cleveland, OH and looking for AI Engineer roles. The best way to reach me is pournima.k@jobsmymail.com. You can also find me on LinkedIn at linkedin.com/in/pournima-kamble and GitHub at github.com/pournima2413."},
+ {s:'Cloud',k:'azure gcp cloud which cloud aws experience platforms',a:"I've shipped production work on Azure (Azure OpenAI, AI Foundry, Azure ML, AKS, Functions, Data Factory, Databricks) and Google Cloud (Vertex AI, GKE, BigQuery, Cloud Run, Dataflow), and built my Atlas project on AWS (Bedrock, S3, ECR, EC2). I use Terraform and GitHub Actions for infrastructure and CI/CD."}
+];
+const STOP=new Set('a an the is are was were do does did you your i me my to of in on for and or with what how which who about tell can could have has at it this that as be by from any some please'.split(' '));
+const tok=t=>t.toLowerCase().replace(/[^a-z0-9.+\- ]/g,' ').split(/\s+/).map(w=>w.replace(/[.\-]+$/,'')).filter(w=>w&&!STOP.has(w)).map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w);
+const docs=KB.map(d=>tok(d.k+' '+d.s+' '+d.a)),N=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/N;
+const df={};docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+const score=q=>{const qt=tok(q);return docs.map((d,i)=>{let s=0;for(const w of qt){const f=d.filter(x=>x==w).length;if(!f)continue;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*(f*2.2)/(f+1.2*(.25+.75*d.length/avg))}
+  if(KB[i].k.split(' ').some(k=>k.length>3&&qt.includes(tok(k)[0])))s+=.01;return [s,i]}).sort((a,b)=>b[0]-a[0])};
+const answer=q=>{const r=score(q);if(!r[0][0]||r[0][0]<.6)return{a:"I can only answer from my résumé, and I couldn't find that there. Try asking about my RAG work at Citi, my agentic AI projects, fine-tuning, skills or education. Or email me at pournima.k@jobsmymail.com.",src:[]};
+  const top=[r[0]];if(r[1][0]>r[0][0]*.7&&r[1][0]>1)top.push(r[1]);return{a:top.map(([,i])=>KB[i].a).join('\n\n'),src:top.map(([,i])=>KB[i].s)}};
+const log=$('#log');
+const add=(t,who,src)=>{const m=document.createElement('div');m.className='msg '+who;m.textContent=t;if(src&&src.length){const s=document.createElement('div');s.className='src';src.forEach(x=>{const c=document.createElement('span');c.textContent='Source: '+x;s.append(c)});m.append(s)}log.append(m);log.scrollTop=log.scrollHeight;return m};
+add("Hi, I'm Pournima's digital twin. Ask me anything about my experience, projects or skills.",'bot');
+const SUG=['What was your biggest impact at Citi?','Tell me about NovaRetail','Have you built agentic AI?','What is MedRAG?','How do you evaluate LLMs?','Tell me about your fine-tuning project','Which clouds have you used?','How can I contact you?'];
+$('#sugg').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+let busy=false;
+const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:String(title||path).slice(0,100),event:true})}catch(_){}};
+const ask=q=>{q=q.trim();if(!q||busy)return;busy=true;gc('twin-question',q);add(q,'me');const t=add('','bot');t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  window.__twinTalk&&window.__twinTalk(1);
+  setTimeout(()=>{const {a,src}=answer(q);t.remove();const m=add('','bot');let i=0;const words=a.split(/(\s+)/);
+   const step=()=>{i+=3;m.textContent=words.slice(0,i).join('');log.scrollTop=log.scrollHeight;if(i<words.length)setTimeout(step,28);else{m.textContent=a;if(src.length){const s=document.createElement('div');s.className='src';src.forEach(x=>{const c=document.createElement('span');c.textContent='Source: '+x;s.append(c)});m.append(s)}log.scrollTop=log.scrollHeight;busy=false;window.__twinTalk&&window.__twinTalk(0)}};step()},650)};
+$('#ask').addEventListener('submit',e=>{e.preventDefault();const q=$('#q');ask(q.value);q.value=''});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+
+/* copy email */
+$('#copy').addEventListener('click',async()=>{gc('contact-copy-email');try{await navigator.clipboard.writeText('pournima.k@jobsmymail.com');toast('Email copied')}catch(_){toast('pournima.k@jobsmymail.com')}});
+
+/* résumé download: use the host's download capability when present, otherwise open the PDF */
+let dl=null;
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>dl=d).catch(()=>{})}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if(!a||!dl)return;e.preventDefault();
+  try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dl.save({filename:'Pournima_Kamble_AI_Engineer_Resume.pdf',data:b});toast('Résumé downloaded')}catch(err){if(!err||err.code!=='declined')window.location.href=a.getAttribute('href')}});
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas=document.getElementById('stage'),loaderEl=document.getElementById('loader'),poses=document.getElementById('poses'),rail=document.getElementById('rail');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){loaderEl.textContent='3D view is not available in this browser.';poses.style.display='none';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.AgXToneMapping;renderer.toneMappingExposure=1.25;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x000000,7,16);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const camera=new THREE.PerspectiveCamera(28,1,.1,50);
+const LOOK=new THREE.Vector3(0,.98,0),CAMD=5.6;
+
+/* lights: cinematic key, cool rim, soft fill */
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x111015,.5));
+const key=new THREE.SpotLight(0xfff1e6,34,16,.6,.9,1.3);key.position.set(2.0,4.0,3.6);key.target.position.set(0,.9,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;scene.add(key,key.target);
+const rim=new THREE.DirectionalLight(0x4aa8ff,2.2);rim.position.set(-2.5,2.6,-3);scene.add(rim);
+const rim2=new THREE.DirectionalLight(0x9fe3ff,1.2);rim2.position.set(2.8,1.8,-2.6);scene.add(rim2);
+const fill=new THREE.DirectionalLight(0xffe9dc,.9);fill.position.set(-2.2,1.6,3.2);scene.add(fill);
+const face=new THREE.PointLight(0xffefe4,1.6,4,1.6);face.position.set(.2,1.75,1.4);scene.add(face);
+
+/* stage floor: shadow catcher, glow disc, ring */
+const rig=new THREE.Group();scene.add(rig);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.ShadowMaterial({opacity:.55}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;rig.add(floor);
+const gc=document.createElement('canvas');gc.width=gc.height=256;const g=gc.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(41,151,255,.55)');gr.addColorStop(.45,'rgba(41,151,255,.12)');gr.addColorStop(1,'rgba(41,151,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+const glowTex=new THREE.CanvasTexture(gc);glowTex.colorSpace=THREE.SRGBColorSpace;
+const disc=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));disc.rotation.x=-Math.PI/2;disc.position.y=.002;rig.add(disc);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.86,.875,96),new THREE.MeshBasicMaterial({color:0x64d2ff,transparent:true,opacity:.55,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.004;rig.add(ring);
+const ring2=new THREE.Mesh(new THREE.RingGeometry(1.25,1.256,96),new THREE.MeshBasicMaterial({color:0x2997ff,transparent:true,opacity:.22,side:THREE.DoubleSide}));ring2.rotation.x=-Math.PI/2;ring2.position.y=.004;rig.add(ring2);
+
+/* soft halo behind the avatar */
+const hc=document.createElement('canvas');hc.width=hc.height=256;const h2=hc.getContext('2d');const hg=h2.createRadialGradient(128,128,0,128,128,128);hg.addColorStop(0,'rgba(80,150,255,.32)');hg.addColorStop(.5,'rgba(41,110,255,.08)');hg.addColorStop(1,'rgba(41,110,255,0)');h2.fillStyle=hg;h2.fillRect(0,0,256,256);
+const halo=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));halo.position.set(0,1.2,-1);rig.add(halo);
+/* floating data particles */
+const PN=520,pp=new Float32Array(PN*3);for(let i=0;i<PN;i++){const r=1.6+Math.random()*4.5,a=Math.random()*Math.PI*2;pp[i*3]=Math.cos(a)*r;pp[i*3+1]=Math.random()*4.2-.2;pp[i*3+2]=-1.2-Math.abs(Math.sin(a))*r}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dots=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9fd6ff,size:.018,transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dots);
+
+/* avatar */
+let mixer=null,actions={},current=null,head=null,neck=null,spine=null,model=null,spinT=0,talking=0,lookMode=false;
+const play=(name,once)=>{const a=actions[name];if(!a)return;if(current===a&&!once)return;a.reset();a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);a.clampWhenFinished=!!once;a.enabled=true;a.setEffectiveWeight(1);
+  if(current&&current!==a)a.crossFadeFrom(current,.45,false);a.play();current=a;
+  poses.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p==(name==='Greeting'?'wave':'idle')&&!lookMode||(lookMode&&b.dataset.p==='look')))};
+const wave=()=>{if(actions.Greeting)play('Greeting',true)};
+
+const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
+gl.load('avatar.glb',gltf=>{
+  model=gltf.scene;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map){m.map.anisotropy=renderer.capabilities.getMaxAnisotropy();m.map.colorSpace=THREE.SRGBColorSpace}m.roughness=.74;if('specularIntensity' in m)m.specularIntensity=.45;if(m.normalScale)m.normalScale.set(.35,.35);m.needsUpdate=true})}
+    if(o.isBone){if(/Head$/.test(o.name))head=o;if(/Neck$/.test(o.name))neck=o;if(/Spine2$/.test(o.name))spine=o}});
+  rig.add(model);
+  mixer=new THREE.AnimationMixer(model);
+  gltf.animations.forEach(c=>{const n=/^Greeting/i.test(c.name)?'Greeting':(/^Idle$/i.test(c.name)?'Idle':c.name);if(!actions[n])actions[n]=mixer.clipAction(c)});
+  if(!actions.Idle){const c=gltf.animations.find(c=>/idle/i.test(c.name));if(c)actions.Idle=mixer.clipAction(c)}
+  mixer.addEventListener('finished',e=>{if(e.action===actions.Greeting)play('Idle')});
+  /* size the avatar to a 1.75 m stage height from its skeleton */
+  play('Idle');mixer.update(0);model.updateMatrixWorld(true);
+  const box=new THREE.Box3();const v=new THREE.Vector3();model.traverse(o=>{if(o.isBone){o.getWorldPosition(v);rig.worldToLocal(v);box.expandByPoint(v)}});
+  const h=(box.max.y-box.min.y)||1;const s=1.68/h;model.scale.multiplyScalar(s);model.updateMatrixWorld(true);
+  box.makeEmpty();model.traverse(o=>{if(o.isBone){o.getWorldPosition(v);rig.worldToLocal(v);box.expandByPoint(v)}});
+  const c=box.getCenter(new THREE.Vector3());model.position.x-=c.x;model.position.z-=c.z;model.position.y-=box.min.y-.02;
+  loaderEl.style.opacity=0;setTimeout(()=>loaderEl.remove(),600);
+  setTimeout(wave,350);
+},xhr=>{if(xhr.total)loaderEl.textContent=`Loading avatar… ${Math.round(xhr.loaded/xhr.total*100)}%`;else loaderEl.textContent=`Loading avatar… ${(xhr.loaded/1048576).toFixed(1)} MB`},
+err=>{console.error(err);loaderEl.textContent='The avatar could not load. The rest of the page still works.'});
+
+poses.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;
+  if(p==='wave'){lookMode=false;wave()}else if(p==='idle'){lookMode=false;play('Idle')}else if(p==='spin'){spinT=1}else if(p==='look'){lookMode=!lookMode;b.classList.toggle('on',lookMode);window.__toast&&window.__toast(lookMode?'She will follow your cursor':'Look mode off')}});
+
+/* pointer: head follows cursor; clicking the avatar waves */
+const ptr=new THREE.Vector2(0,0),ptrS=new THREE.Vector2();
+addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
+const ray=new THREE.Raycaster();
+canvas.style.pointerEvents='none';
+addEventListener('click',e=>{if(!model||e.target.closest('a,button,input,.card,.chat,.pane,.pc,nav,.poses'))return;
+  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)),camera);
+  const p=new THREE.Vector3();model.getWorldPosition(p);const sph=new THREE.Sphere(new THREE.Vector3(rig.position.x,.95,0),.55);if(ray.ray.intersectsSphere(sph))wave()});
+window.__twinTalk=v=>{talking=v};
+
+/* scroll-driven staging */
+const secs=[...document.querySelectorAll('[data-ax]')];
+const st={ax:.42,ry:-.28,zoom:1,dim:1,ly:0},tg={...st};let lastSec=null,waved=new Set(['hero']);
+const pick=()=>{const mid=innerHeight*.5;let best=secs[0];for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){best=s;break}}return best};
+const isNarrow=()=>innerWidth<900;
+const updTarget=()=>{const s=pick();const n=isNarrow();
+  tg.ax=n?0:+s.dataset.ax;tg.ry=+s.dataset.ry;tg.zoom=+s.dataset.zoom;tg.dim=n&&!s.classList.contains('hero')&&s.id!=='twin'?Math.min(+s.dataset.dim,.4):+s.dataset.dim;
+  if(n&&s.id==='twin')tg.dim=.15;
+  tg.ly=innerWidth<600&&s.classList.contains('hero')?-.72:(+s.dataset.ly||0);if(innerWidth<600&&s.classList.contains('hero'))tg.zoom=1;
+  if(s!==lastSec){lastSec=s;const id=s.id||s.className;if(s.dataset.act==='wave'&&!waved.has(id)&&model){waved.add(id);wave()}}
+  const inStory=s.classList.contains('chap');rail.classList.toggle('show',inStory);
+  if(inStory){const idx=[...document.querySelectorAll('.chap')].indexOf(s);rail.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i===idx))}
+  const pv=s.classList.contains('hero')||inStory;poses.style.opacity=pv?1:0;poses.style.pointerEvents=pv?'auto':'none'};
+addEventListener('scroll',updTarget,{passive:true});
+
+const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?34:28;camera.updateProjectionMatrix();updTarget()};
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();let t=0;
+const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
+const tick=()=>{const dt=Math.min(clock.getDelta(),.05);t+=dt;
+  for(const k of ['ax','ry','zoom','dim','ly'])st[k]=damp(st[k],tg[k],reduce?50:3.2,dt);
+  const d=CAMD/st.zoom;const halfW=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*d*camera.aspect;
+  rig.position.x=st.ax*halfW;
+  ptrS.lerp(ptr,1-Math.exp(-6*dt));
+  if(spinT>0){spinT=Math.max(0,spinT-dt*.55)}
+  const spinA=spinT>0?(1-spinT)*Math.PI*2:0;
+  rig.rotation.y=st.ry+spinA+(reduce?0:Math.sin(t*.25)*.04);
+  halo.rotation.y=-rig.rotation.y;
+  camera.position.set(rig.position.x*.15+ptrS.x*.12,LOOK.y+st.ly+.18+ptrS.y*.06,d);
+  camera.lookAt(rig.position.x*.15,LOOK.y+st.ly,0);
+  canvas.style.opacity=st.dim.toFixed(3);
+  if(mixer)mixer.update(dt);
+  /* head and neck look at the visitor's cursor, plus a gentle nod while the twin talks */
+  if(head&&!spinT){const lx=lookMode?1:.45;const yaw=THREE.MathUtils.clamp(ptrS.x-st.ax*.6,-1,1)*.55*lx-st.ry*.5*lx;const pitch=-ptrS.y*.22*lx;
+    head.rotation.y+=yaw*.6;head.rotation.x+=pitch*.6;if(neck){neck.rotation.y+=yaw*.4;neck.rotation.x+=pitch*.4}
+    if(spine&&lookMode)spine.rotation.y+=yaw*.25;
+    if(talking)head.rotation.x+=Math.sin(t*9)*.035+Math.sin(t*5.3)*.02}
+  ring.material.opacity=.4+Math.sin(t*1.6)*.15;ring.scale.setScalar(1+Math.sin(t*1.6)*.015);
+  if(!reduce){dots.rotation.y=t*.02;const a=pg.attributes.position.array;for(let i=0;i<PN;i++){a[i*3+1]+=dt*.05;if(a[i*3+1]>4)a[i*3+1]=-.2}pg.attributes.position.needsUpdate=true}
+  renderer.render(scene,camera);requestAnimationFrame(tick)};
+tick();
+</script>
+</body>
+</html>
